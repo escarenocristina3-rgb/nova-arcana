@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Arcana</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #31004a);
+            color: white;
+            font-family: Georgia, serif;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d4af37;
+            font-size: 55px;
+            text-shadow: 0 0 20px #9333ea;
+            margin-top: 60px;
+        }
+
+        p {
+            color: #e0b0ff;
+            font-size: 20px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+  <h1>Nova Arcana</h1>
+  <img src="luna.png" alt="Nova Arcana" style="width: 80%; max-width: 900px; display: block; margin: 25px auto; border-radius: 20px; box-shadow: 0 0 30px #9333ea;">
+
+    <p>Todo gran artista comienza con un primer trazo.
+    Descubre, aprende y crea a tu propio ritmo.</p>
+
+<section id="galeria">
+    <h2 style="color: #d4af37; margin-top: 50px;">
+        Galería de arte
+    </h2>
+
+    <p>Explora el universo de las ilustraciones de fantasía.</p>
+
+    <img src="fantasia.png" alt="Ilustración de fantasía" style="width: 60%; max-width: 800px; border: 2px solid #d4af37; border-radius: 20px; box-shadow: 0 0 25px #9333ea;">
+</section>
+ <section style="background: #180b29; border: 2px solid #d4af37; border-radius: 25px; padding: 30px; margin: 50px auto; width: 85%; max-width: 800px; box-sizing: border-box; box-shadow: 0 0 30px #9333ea;">
+
+    <img src="lyra.png" alt="Lyra" style="width: 280px; max-width: 90%; border-radius: 25px; box-shadow: 0 0 25px #9333ea;">
+
+    <h2 style="color: #d4af37; font-size: 35px;">
+        Lyra
+    </h2>
+
+    <h3 style="color: #c084fc;">
+        Tu guía hacia el universo del arte
+    </h3>
+
+    <p>¡Bienvenido, artista! Soy Lyra. Estoy aquí para ayudarte a descubrir la magia del dibujo y los colores.</p>
+
+    <input id="preguntaLyra" type="text" placeholder="Pregúntale algo a Lyra..." style="width: 80%; padding: 15px; border: 2px solid #d4af37; border-radius: 15px; background: #31004a; color: white;">
+
+    <button id="enviarLyra" style="display: block; margin: 20px auto; padding: 15px 35px; background: #d4af37; color: black; border: none; border-radius: 20px; cursor: pointer; font-size: 18px;">
+        Consultar a Lyra
+    </button>
+
+    <p id="respuestaLyra" aria-live="polite" style="color: #e0b0ff;"></p>
+
+</section>
+
+<script>
+function responderLyra() {
+    const texto = document.getElementById("preguntaLyra").value.toLowerCase().trim();
+    const respuesta = document.getElementById("respuestaLyra");
+
+    if (texto === "") {
+        respuesta.textContent = "Escribe una pregunta para comenzar.";
+
+    } else if (texto.includes("color")) {
+        respuesta.textContent = "En la pintura tradicional, los colores primarios son rojo, amarillo y azul. Al mezclarlos puedes descubrir nuevos colores.";
+
+    } else if (texto.includes("sombra") || texto.includes("luz")) {
+        respuesta.textContent = "Identifica de dónde viene la luz y oscurece suavemente el lado contrario. Practica con una esfera.";
+
+    } else if (texto.includes("dibuj")) {
+        respuesta.textContent = "Comienza practicando círculos, cuadrados y figuras básicas. Cada gran dibujo comienza con un pequeño trazo.";
+
+    } else if (texto.includes("anime")) {
+        respuesta.textContent = "Para dibujar anime, comienza con las proporciones del rostro, los ojos y las expresiones.";
+
+    } else if (texto.includes("técnica") || texto.includes("tecnica")) {
+        respuesta.textContent = "Puedes practicar el boceto, el sombreado, el difuminado y el uso de líneas para crear texturas.";
+
+    } else if (texto.includes("hola")) {
+        respuesta.textContent = "¡Hola, artista! ¿Qué descubriremos hoy?";
+
+    } else {
+        respuesta.textContent = "Todavía estoy aprendiendo. Puedes preguntarme sobre dibujo, colores, sombras, anime y técnicas artísticas.";
+    }
+}
+
+function responderLyra() {
+    const texto = document.getElementById("preguntaLyra").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const respuesta = document.getElementById("respuestaLyra");
+
+    if (texto === "") {
+        respuesta.textContent = "Escribe una pregunta, artista. Estoy aquí para guiarte.";
+    } else if (texto.includes("secundario")) {
+        respuesta.textContent = "Los colores secundarios en la pintura tradicional son verde, naranja y violeta. Se obtienen mezclando dos colores primarios.";
+    } else if (texto.includes("complementario")) {
+        respuesta.textContent = "Los colores complementarios crean contraste. Algunos ejemplos son amarillo y violeta, azul y naranja, rojo y verde.";
+    } else if (texto.includes("color")) {
+        respuesta.textContent = "La teoría del color nos ayuda a combinar colores y transmitir emociones. En la pintura tradicional, los primarios son rojo, amarillo y azul.";
+    } else if (texto.includes("mano")) {
+        respuesta.textContent = "Comienza dibujando la palma como un rectángulo. Después representa los dedos con cilindros pequeños y agrega los detalles.";
+    } else if (texto.includes("ojo")) {
+        respuesta.textContent = "Dibuja una forma de almendra, agrega el iris, la pupila y pequeños reflejos para darle vida a la mirada.";
+    } else if (texto.includes("rostro") || texto.includes("cara")) {
+        respuesta.textContent = "Comienza con un círculo y líneas de guía. Coloca los ojos, la nariz y la boca antes de agregar detalles.";
+    } else if (texto.includes("anatomia") || texto.includes("proporcion")) {
+        respuesta.textContent = "Utiliza círculos, cilindros y líneas para construir el cuerpo. Observa referencias y practica diferentes poses.";
+    } else if (texto.includes("perspectiva")) {
+        respuesta.textContent = "Dibuja una línea de horizonte y un punto de fuga. Las líneas de profundidad se dirigen hacia ese punto.";
+    } else if (texto.includes("sombra") || texto.includes("luz")) {
+        respuesta.textContent = "Identifica de dónde viene la luz. Aplica sombras en el lado contrario y practica con una esfera.";
+    } else if (texto.includes("anime")) {
+        respuesta.textContent = "Comienza con las proporciones del rostro, los ojos expresivos y el cabello. Experimenta hasta encontrar tu propio estilo.";
+    } else if (texto.includes("realismo")) {
+        respuesta.textContent = "Observa cuidadosamente las proporciones, las luces, las sombras y las texturas de una referencia.";
+    } else if (texto.includes("fantasia")) {
+        respuesta.textContent = "Combina elementos mágicos, criaturas imaginarias y colores misteriosos. Tu imaginación es tu mejor herramienta.";
+    } else if (texto.includes("acuarela")) {
+        respuesta.textContent = "Comienza con colores suaves y capas transparentes. Deja secar cada capa antes de agregar detalles.";
+    } else if (texto.includes("digital")) {
+        respuesta.textContent = "Utiliza capas separadas para el boceto, las líneas, el color y las sombras. Puedes practicar con Krita.";
+    } else if (texto.includes("material") || texto.includes("lapiz")) {
+        respuesta.textContent = "Para comenzar necesitas papel, un lápiz HB, un lápiz 2B y una goma. No necesitas materiales costosos para crear arte.";
+    } else if (texto.includes("reto") || texto.includes("ejercicio")) {
+        respuesta.textContent = "Tu reto de hoy es dibujar un gato bajo la luz de la luna. Experimenta con tonos violetas y azules.";
+    } else if (texto.includes("tecnica")) {
+        respuesta.textContent = "Practica el boceto, el sombreado, el difuminado y las texturas. Cada técnica te ayudará a desarrollar tu estilo.";
+    } else if (texto.includes("dibuj")) {
+        respuesta.textContent = "Todo gran artista comienza con un pequeño trazo. Practica figuras básicas y disfruta cada paso de tu aprendizaje.";
+    } else if (texto.includes("hola")) {
+        respuesta.textContent = "¡Bienvenido al universo de Nova Arcana! Soy Lyra, tu guía artística. ¿Qué aprenderemos hoy?";
+    } else if (texto.includes("gracias")) {
+        respuesta.textContent = "¡Sigue creando, artista! Cada trazo te acerca a descubrir tu propio universo.";
+    } else {
+        respuesta.textContent = "Todavía estoy descubriendo los secretos del arte. Pregúntame sobre colores, anatomía, perspectiva, anime, materiales o técnicas.";
+    }
+}
+document.getElementById("enviarLyra").addEventListener("click", responderLyra);
+
+document.getElementById("preguntaLyra").addEventListener("keydown", function(evento) {
+    if (evento.key === "Enter") {
+        responderLyra();
+    }
+});
+</script>
+</body>
+</html>
